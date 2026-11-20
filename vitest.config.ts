@@ -15,6 +15,9 @@ export default defineConfig({
     environment: "node",
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     testTimeout: 30_000,
+    // Vitest 5 clears every mock before each test by default. The route suites assert the
+    // rate limiter each module builds once, at import time, so keep Vitest 4's behaviour.
+    clearMocks: false,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts", "src/**/*.tsx"],
