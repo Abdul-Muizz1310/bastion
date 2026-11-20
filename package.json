@@ -48,6 +48,17 @@
     "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4",
     "typescript": "^6",
+    "vite": "^8.3.8",
     "vitest": "^5.1.1"
+  },
+  "//": [
+    "pnpm.overrides: @esbuild-kit/core-utils pins esbuild ~0.18.20, open to GHSA-67mh-4wv8-2f99.",
+    "drizzle-kit 0.31 declares @esbuild-kit/esm-loader but never loads it, and core-utils calls only",
+    "esbuild's transform API, which 0.28 keeps. Drop this once drizzle-kit stops depending on it."
+  ],
+  "pnpm": {
+    "overrides": {
+      "@esbuild-kit/core-utils>esbuild": "^0.28.2"
+    }
   }
 }
