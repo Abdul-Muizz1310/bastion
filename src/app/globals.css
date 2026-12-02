@@ -161,6 +161,10 @@
   transition: stroke 150ms ease;
 }
 
+.map-hub .map-frame {
+  stroke: color-mix(in oklab, var(--accent-violet) 55%, var(--border-bright));
+}
+
 .map-node:hover .map-frame {
   stroke: var(--fg-muted);
 }
@@ -174,10 +178,6 @@
 }
 .map-node:has([data-state="down"]) .map-frame {
   stroke: color-mix(in oklab, var(--error) 60%, var(--border-bright));
-}
-
-.map-hub .map-frame {
-  stroke: color-mix(in oklab, var(--accent-violet) 55%, var(--border-bright));
 }
 
 .map-hub-wall {

@@ -19,6 +19,9 @@ export default defineConfig({
     include: ["tests/integration/**/*.test.ts"],
     testTimeout: 60_000,
     hookTimeout: 60_000,
+    // Vitest 5 clears every mock before each test by default. The receipts flow drives the
+    // dossier once in beforeAll and asserts its calls per test, so keep Vitest 4's behaviour.
+    clearMocks: false,
     // Shared database: parallel files would race on the same table.
     fileParallelism: false,
   },

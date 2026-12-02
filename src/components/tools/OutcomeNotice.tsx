@@ -36,7 +36,7 @@ const TONE_CLASS: Readonly<Record<Tone, string>> = {
   bastion: "border-border-bright text-foreground",
 };
 
-function describe(
+function describeFailure(
   f: FailedOutcome,
   product: string,
   plan: WakePlan,
@@ -100,7 +100,7 @@ export function OutcomeNotice({
   onRetry?: () => void;
 }) {
   const plan = rewakePlan(useGateServices(), wakes);
-  const { tone, title, body } = describe(failure, product, plan, useSideWakes());
+  const { tone, title, body } = describeFailure(failure, product, plan, useSideWakes());
   const ready = useWakeReady();
   const heldId = `retry-held-${useId()}`;
   return (
